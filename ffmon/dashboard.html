@@ -62,11 +62,11 @@ html, body { overflow-x: hidden; }
 td { padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 tr:last-child td { border-bottom: 0; }
 tr.sev td:first-child { box-shadow: inset 3px 0 0 var(--c); }
-.slot { font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--muted); width: 50px; padding-left: 14px; text-transform: uppercase; }
+.slot { font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--muted); width: 60px; padding-left: 14px; text-transform: uppercase; }
 .pl { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pl small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; }
 .pl .tag { font-size: 12px; padding: 0 4px; }
-.game { width: 82px; text-align: right; font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; padding-right: 14px; font-variant-numeric: tabular-nums; }
+.game { width: 100px; text-align: right; font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; padding-right: 14px; font-variant-numeric: tabular-nums; }
 .game b { color: var(--ink); font-weight: 500; }
 .tag { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .5px; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); white-space: nowrap; }
 .empty .pl { color: var(--bad); }
@@ -74,7 +74,7 @@ details { border-top: 1px solid var(--line); }
 summary { cursor: pointer; padding: 10px 16px; font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
 summary:hover, summary:focus-visible { color: var(--ink); outline: none; }
 .locked { opacity: .55; }
-.pj { text-align: right; font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; width: 54px; }
+.pj { text-align: right; font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; width: 62px; }
 .pjline { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
 .pjline b { color: var(--ink); font-weight: 500; }
 .score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px; }
@@ -103,7 +103,8 @@ tr.hit td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 @media (max-width: 480px) {
   .slot { width: 44px; padding-left: 10px; font-size: 13px; }
   .game { width: 80px; padding-right: 8px; font-size: 11px; }
-  .pj { width: 46px; font-size: 12.5px; }
+  .pj { width: 56px; font-size: 12.5px; }
+  .pj small { font-size: 10.5px; }
   .pl { font-size: 14.5px; }
   .strip { padding: 12px 12px 10px; }
   .score .n { font-size: 26px; }
