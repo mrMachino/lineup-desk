@@ -47,7 +47,53 @@ def schedule_for_week(pro: dict, week: int) -> Schedule:
             home = g["homeProTeamId"] == t["id"]
             games[abbr[t["id"]]] = {"opp": abbr[g["awayProTeamId"] if home else g["homeProTeamId"]],
                                     "home": home, "date": g["date"]}
-    return Schedule(games, byes, week)
+    return Schedule(games, byes, week, live_games(week))
+
+
+_live: dict[int, dict] = {}
+
+
+def live_games(week: int, season: int | None = None) -> dict[str, dict]:
+    """State of every NFL game this week: {"DET": {"st": "in", "left": 0.4, "x": "Q3 4:12"}}.
+    Pulled once per run from ESPN's public scoreboard. Empty if it can't be reached."""
+    if week in _live:
+        return _live[week]
+    out: dict[str, dict] = {}
+    try:
+        r = _session().get("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+                           params={"seasontype": 2, "week": week, "dates": season or season_now()}, timeout=20)
+        r.raise_for_status()
+        out = parse_scoreboard(r.json())
+    except Exception:
+        pass
+    _live[week] = out
+    return out
+
+
+def parse_scoreboard(data: dict) -> dict[str, dict]:
+    out = {}
+    for ev in data.get("events", []):
+        comp = (ev.get("competitions") or [{}])[0]
+        st = comp.get("status") or ev.get("status") or {}
+        typ = st.get("type") or {}
+        state = typ.get("state") or "pre"
+        period, clock = int(st.get("period") or 0), float(st.get("clock") or 0)
+        if state == "pre":
+            left = 1.0
+        elif state == "post":
+            left = 0.0
+        elif period > 4:
+            left = 0.02   # overtime
+        else:
+            left = max(0.0, min(1.0, ((4 - period) * 900 + clock) / 3600))
+        text = typ.get("shortDetail") or typ.get("detail") or ""
+        if state == "post":
+            text = "Final"
+        for c in comp.get("competitors", []):
+            ab = norm_team((c.get("team") or {}).get("abbreviation"))
+            if ab:
+                out[ab] = {"st": state, "left": round(left, 3), "x": text}
+    return out
 
 
 def pro_abbrevs(pro: dict) -> dict[int, str]:
@@ -91,9 +137,10 @@ def _team_name(t: dict) -> str:
     return t.get("name") or f"{t.get('location', '')} {t.get('nickname', '')}".strip() or f"Team {t.get('id')}"
 
 
-def _proj(pp: dict, week: int):
+def _proj(pp: dict, week: int, source: int = 1):
+    """source 1 = ESPN projection, 0 = points actually scored (both in your league's scoring)."""
     for st in pp.get("stats") or []:
-        if st.get("statSourceId") == 1 and st.get("statSplitTypeId") == 1 and st.get("scoringPeriodId") == week:
+        if st.get("statSourceId") == source and st.get("statSplitTypeId") == 1 and st.get("scoringPeriodId") == week:
             return st.get("appliedTotal")
     return None
 
@@ -105,7 +152,7 @@ def _roster(team: dict, counts: dict[int, int], sched: Schedule, abbr: dict[int,
         pp = e["playerPoolEntry"]["player"]
         p = sched.player(pp.get("fullName", "?"), POSITIONS.get(pp.get("defaultPositionId"), "?"),
                          abbr.get(pp.get("proTeamId")), STATUS.get(pp.get("injuryStatus")),
-                         proj=_proj(pp, sched.week))
+                         proj=_proj(pp, sched.week), pts=_proj(pp, sched.week, 0))
         if sid == 21:
             ir.append(p)
         elif sid in NON_STARTING:

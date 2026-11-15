@@ -10,7 +10,12 @@ shape the dashboard page renders):
 
   player = {"n": name, "p": "WR", "t": "DET", "s": "Questionable" or None,
             "b": "Knee" or None, "o": "@ GB" or None, "k": kickoff epoch ms or None,
-            "y": True if on bye}
+            "y": True if on bye, "j": projected points, "a": points scored this week,
+            "g": "pre" | "in" | "post" (NFL game state), "gl": share of the game left (0-1),
+            "gx": "Q3 4:12" / "Final"}
+
+  A league may also carry "live": {"me": {"sc": .., "pj": ..}, "opp": {...}} when the
+  platform reports its own team totals (Yahoo).
 """
 from __future__ import annotations
 
@@ -54,14 +59,19 @@ class Schedule:
     """NFL schedule for one week: who each team plays, when, and who's on bye."""
 
     def __init__(self, games: dict[str, dict] | None = None, byes: dict[str, int] | None = None,
-                 week: int = 0):
-        self.games, self.byes, self.week = games or {}, byes or {}, week
+                 week: int = 0, live: dict[str, dict] | None = None):
+        self.games, self.byes, self.week, self.live = games or {}, byes or {}, week, live or {}
 
-    def player(self, name, pos, team, status=None, body=None, proj=None) -> dict:
+    def player(self, name, pos, team, status=None, body=None, proj=None, pts=None) -> dict:
         team = norm_team(team)
         g = self.games.get(team) if team else None
         p = {"n": name, "p": pos, "t": team, "s": status or None, "b": body or None,
              "o": None, "k": None, "j": round(proj, 1) if isinstance(proj, (int, float)) else None}
+        if isinstance(pts, (int, float)):
+            p["a"] = round(pts, 2)
+        lv = self.live.get(team) if team else None
+        if lv:
+            p["g"], p["gl"], p["gx"] = lv["st"], lv["left"], lv["x"]
         if g:
             p["o"] = ("v " if g["home"] else "@ ") + g["opp"]
             p["k"] = g["date"]

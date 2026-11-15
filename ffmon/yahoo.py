@@ -46,17 +46,29 @@ def fetch_leagues(season: int, schedule_for_week) -> list[dict]:
         standings = {t.get("team_key"): t for t in lg.standings()}
         names = {k: v.get("name") for k, v in lg.teams().items()}
         my_team = lg.to_team(my_key)
-        lu, bn, ir = parse_roster(my_team.roster(week=week), positions, sched)
-        opp = None
+        my_roster = my_team.roster(week=week)
+        ok, opp_roster = None, []
         try:
             ok = my_team.matchup(week)
-            olu, _, _ = parse_roster(lg.to_team(ok).roster(week=week), positions, sched)
-            opp = {"tm": names.get(ok, "Opponent"), "rec": _rec(standings.get(ok)), "lu": olu}
+            opp_roster = lg.to_team(ok).roster(week=week)
         except Exception:
             pass
-        out.append({"pf": "Yahoo", "lg": lg.settings().get("name", key), "tm": names.get(my_key, "My team"),
-                    "rec": _rec(standings.get(my_key)), "wk": week, "opp": opp,
-                    "lu": lu, "bn": bn, "ir": ir, "url": _team_url(my_key)})
+        pts = player_points(lg, [r.get("player_id") for r in my_roster + opp_roster], week)
+        lu, bn, ir = parse_roster(my_roster, positions, sched, pts)
+        opp = None
+        if ok:
+            olu, _, _ = parse_roster(opp_roster, positions, sched, pts)
+            opp = {"tm": names.get(ok, "Opponent"), "rec": _rec(standings.get(ok)), "lu": olu}
+        L = {"pf": "Yahoo", "lg": lg.settings().get("name", key), "tm": names.get(my_key, "My team"),
+             "rec": _rec(standings.get(my_key)), "wk": week, "opp": opp,
+             "lu": lu, "bn": bn, "ir": ir, "url": _team_url(my_key)}
+        try:   # Yahoo's own live score and projection for both teams
+            totals = team_totals(lg.matchups(week=week))
+            if my_key in totals:
+                L["live"] = {"me": totals[my_key], "opp": totals.get(ok)}
+        except Exception:
+            pass
+        out.append(L)
     return out
 
 
@@ -72,14 +84,74 @@ def _rec(st: dict | None) -> str:
     return rec + (f"-{o['ties']}" if str(o.get("ties", "0")) not in ("0", "") else "")
 
 
-def parse_roster(roster: list[dict], positions: dict, sched) -> tuple[list, list, list]:
+def player_points(lg, ids, week) -> dict:
+    """Points each player has scored this week (league scoring)."""
+    ids = [i for i in ids if i]
+    out = {}
+    try:
+        for st in lg.player_stats(ids, "week", week=week):
+            v = st.get("total_points", st.get("player_points"))
+            try:
+                out[int(st["player_id"])] = float(v)
+            except (TypeError, ValueError, KeyError):
+                pass
+    except Exception:
+        pass
+    return out
+
+
+def team_totals(raw) -> dict:
+    """{team_key: {"sc": points, "pj": projected}} from Yahoo's scoreboard JSON (nested lists/dicts)."""
+    found = {}
+
+    def walk(x):
+        if isinstance(x, dict):
+            t = x.get("team")
+            if isinstance(t, list):
+                key, sc, pj = None, None, None
+                for part in _flat(t):
+                    if isinstance(part, dict):
+                        key = part.get("team_key", key)
+                        if "team_points" in part:
+                            sc = (part["team_points"] or {}).get("total")
+                        if "team_projected_points" in part:
+                            pj = (part["team_projected_points"] or {}).get("total")
+                if key and sc is not None:
+                    found[key] = {"sc": _num(sc), "pj": _num(pj) if pj is not None else None}
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+
+    walk(raw)
+    return found
+
+
+def _flat(x):
+    for v in x:
+        if isinstance(v, list):
+            yield from _flat(v)
+        else:
+            yield v
+
+
+def _num(v):
+    try:
+        return round(float(v), 2)
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_roster(roster: list[dict], positions: dict, sched, pts: dict | None = None) -> tuple[list, list, list]:
     starters, bench, ir = [], [], []
     for r in roster:
         slot = r.get("selected_position", "BN")
         elig = r.get("eligible_positions") or ["?"]
         pos = "DEF" if elig[0] in ("DEF", "D/ST") else elig[0]
         p = sched.player(r.get("name", "?"), pos, r.get("editorial_team_abbr"),
-                         STATUS.get((r.get("status") or "").upper()))
+                         STATUS.get((r.get("status") or "").upper()),
+                         pts=(pts or {}).get(_int(r.get("player_id"))))
         if slot in ("IR", "IR+"):
             ir.append(p)
         elif slot in NON_STARTING:
@@ -88,3 +160,10 @@ def parse_roster(roster: list[dict], positions: dict, sched) -> tuple[list, list
             starters.append((slot, p))
     order = [(pos, int(info.get("count", 0))) for pos, info in positions.items() if pos not in NON_STARTING]
     return lineup_from_slots(order, starters), bench, ir
+
+
+def _int(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None

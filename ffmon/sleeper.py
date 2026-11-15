@@ -87,6 +87,9 @@ def _rec(r):
 def parse_league(lg, mine, rosters, users, matchups, db, sched, week, proj=None) -> dict:
     slots = [p for p in lg["roster_positions"] if p not in NON_STARTING]
     pkey = _proj_key(lg)
+    pts = {}   # points scored this week, in the league's own scoring
+    for m in matchups or []:
+        pts.update(m.get("players_points") or {})
 
     def mk(pid):
         p = db.get(pid, {})
@@ -97,7 +100,7 @@ def parse_league(lg, mine, rosters, users, matchups, db, sched, week, proj=None)
         status = p.get("injury_status")
         return sched.player(name, p.get("position") or ("DEF" if is_def else "?"), team,
                             status, p.get("injury_body_part") if status else None,
-                            proj=((proj or {}).get(pid) or {}).get(pkey))
+                            proj=((proj or {}).get(pid) or {}).get(pkey), pts=pts.get(pid))
 
     def lineup(starters):
         return [{"sl": s, "pl": mk(starters[i]) if i < len(starters) and starters[i] not in ("0", None, "") else None}

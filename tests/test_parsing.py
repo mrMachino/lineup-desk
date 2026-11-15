@@ -93,7 +93,42 @@ def test_sleeper():
     return L
 
 
+def test_scores():
+    sb = {"events": [
+        {"competitions": [{"status": {"period": 3, "clock": 252, "type": {"state": "in", "shortDetail": "4:12 - 3rd"}},
+                           "competitors": [{"team": {"abbreviation": "DET"}}, {"team": {"abbreviation": "WSH"}}]}]},
+        {"competitions": [{"status": {"period": 4, "clock": 0, "type": {"state": "post", "shortDetail": "Final"}},
+                           "competitors": [{"team": {"abbreviation": "NE"}}, {"team": {"abbreviation": "BUF"}}]}]}]}
+    live = espn.parse_scoreboard(sb)
+    assert live["DET"]["st"] == "in" and abs(live["DET"]["left"] - (900 + 252) / 3600) < 0.01
+    assert live["WAS"]["x"] == "4:12 - 3rd" and live["NE"] == {"st": "post", "left": 0.0, "x": "Final"}
+    sched = Schedule({"DET": {"opp": "WAS", "home": True, "date": 1}}, {}, 12, live)
+    p = sched.player("Jahmyr Gibbs", "RB", "DET", proj=18.0, pts=11.4)
+    assert p["a"] == 11.4 and p["g"] == "in" and p["gx"] == "4:12 - 3rd"
+    # ESPN: points scored come from statSourceId 0
+    e = {"lineupSlotId": 2, "playerPoolEntry": {"player": {"fullName": "X", "defaultPositionId": 2, "proTeamId": 8, "stats": [
+        {"statSourceId": 1, "statSplitTypeId": 1, "scoringPeriodId": 12, "appliedTotal": 15.2},
+        {"statSourceId": 0, "statSplitTypeId": 1, "scoringPeriodId": 12, "appliedTotal": 7.6}]}}}
+    lu, _, _ = espn._roster({"roster": {"entries": [e]}}, {2: 1}, espn.schedule_for_week(PRO, 12), espn.pro_abbrevs(PRO))
+    assert lu[0]["pl"]["a"] == 7.6 and lu[0]["pl"]["j"] == 15.2
+    # Yahoo scoreboard totals (nested list/dict shape)
+    raw = {"fantasy_content": {"league": [{"league_key": "461.l.1"}, {"scoreboard": {"0": {"matchups": {"0": {"matchup": {"0": {"teams": {
+        "0": {"team": [[{"team_key": "461.l.1.t.7"}, {"name": "Machinos"}], {"team_points": {"total": "88.30"}, "team_projected_points": {"total": "121.04"}}]},
+        "1": {"team": [[{"team_key": "461.l.1.t.2"}], {"team_points": {"total": "90.10"}, "team_projected_points": {"total": "110.5"}}]}}}}}}}}}]}}
+    t = yahoo.team_totals(raw)
+    assert t["461.l.1.t.7"] == {"sc": 88.3, "pj": 121.04} and t["461.l.1.t.2"]["sc"] == 90.1
+    # Sleeper: points scored come from the matchup
+    sched = Schedule({}, {}, 8)
+    db = {"4984": {"full_name": "Josh Allen", "position": "QB", "team": "BUF"}}
+    lg = {"name": "L", "roster_positions": ["QB"]}
+    mine = {"roster_id": 1, "owner_id": "u1", "players": ["4984"]}
+    mus = [{"roster_id": 1, "matchup_id": 1, "starters": ["4984"], "players_points": {"4984": 24.36}}]
+    L = sleeper.parse_league(lg, mine, [mine], {}, mus, db, sched, 8)
+    assert L["lu"][0]["pl"]["a"] == 24.36
+
+
 if __name__ == "__main__":
+    test_scores()
     leagues = [test_espn(), test_yahoo(), test_sleeper()]
     out = tempfile.mkdtemp()
     write_site(out, leagues, ["ESPN league 999 (boom)"], "#")
