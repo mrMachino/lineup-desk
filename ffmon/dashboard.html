@@ -102,7 +102,7 @@ tr.hit td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .wait { padding: 28px 16px; text-align: center; color: var(--muted); }
 @media (max-width: 480px) {
   .slot { width: 44px; padding-left: 10px; font-size: 13px; }
-  .game { width: 76px; padding-right: 10px; font-size: 11.5px; }
+  .game { width: 80px; padding-right: 8px; font-size: 11px; }
   .pj { width: 46px; font-size: 12.5px; }
   .pl { font-size: 14.5px; }
   .strip { padding: 12px 12px 10px; }
@@ -202,7 +202,7 @@ const clock = x => { x = String(x || "");
   m = x.match(/end of (\d)/i); if (m) return `End Q${m[1]}`;
   if (/OT/.test(x)) return "OT";
   return x.length > 8 ? "Live" : (x || "Live"); };
-const kickShort = ms => et(ms, { weekday: "short" }) + " " + et(ms, { hour: "numeric", minute: "2-digit" }).replace(":00", "").replace(/\s?([AP])M/i, (_, a) => a.toLowerCase());
+const kickShort = ms => (et(ms, { dateStyle: "short" }) === et(Date.now(), { dateStyle: "short" }) ? "" : et(ms, { weekday: "short" }) + " ") + et(ms, { hour: "numeric", minute: "2-digit" }).replace(":00", "").replace(/\s?([AP])M/i, (_, a) => a.toLowerCase());
 function row(slotName, p) {
   const slot = SLOT[slotName] || slotName || "";
   if (!p) return `<tr class="sev empty" style="--c:var(--bad)"><td class="slot">${esc(slot)}</td><td class="pl">Empty</td><td class="pj"></td><td class="game"></td></tr>`;
