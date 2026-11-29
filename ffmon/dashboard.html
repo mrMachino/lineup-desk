@@ -73,7 +73,16 @@ tr.sev td:first-child { box-shadow: inset 3px 0 0 var(--c); }
 details { border-top: 1px solid var(--line); }
 summary { cursor: pointer; padding: 10px 16px; font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
 summary:hover, summary:focus-visible { color: var(--ink); outline: none; }
-.locked { opacity: .55; }
+/* Game state per row: upcoming = muted projection; live = tinted row, bright score; final = bold score, full-brightness text (never dimmed). */
+.pj .proj { color: var(--muted); }
+.pj .proj small { color: var(--muted); }
+tr.live td { background: color-mix(in srgb, var(--ok) 9%, transparent); }
+tr.live .pj b { color: var(--ok); font-weight: 700; font-size: 15px; }
+tr.done .pj b { color: var(--ink); font-weight: 700; font-size: 16px; }
+tr.done .game { color: var(--muted); }
+.game .fin { font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
+.game .live::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); margin-right: 5px; vertical-align: 1px; }
+.game .up { color: var(--ink); }
 .pj { text-align: right; font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; width: 62px; }
 .pjline { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
 .pjline b { color: var(--ink); font-weight: 500; }
@@ -211,11 +220,12 @@ function row(slotName, p) {
   const locked = p.k && p.k < Date.now();
   const tag = p.y ? `<span class="tag" style="--c:var(--bad)">Bye</span> ` : sv ? `<span class="tag" style="--c:${COLOR[sv]}">${esc(SHORT[(p.s || "").toUpperCase()] || p.s)}</span> ` : "";
   const g = gstate(p);
-  const when = g.st === "post" ? "Final" : g.st === "in" ? `<span class="live">${esc(clock(g.x))}</span>` : locked ? "played" : kickShort(p.k);
+  const when = g.st === "post" ? `<span class="fin">Final</span>` : g.st === "in" ? `<span class="live">${esc(clock(g.x))}</span>` : locked ? `<span class="fin">Played</span>` : `<span class="up">${kickShort(p.k)}</span>`;
   const game = p.y ? "" : p.o ? `<b>${esc(p.o)}</b><br>${when}` : "";
-  const pts = p.y ? "" : g.st === "pre" ? (p.j != null ? p.j.toFixed(1) : "")
+  const pts = p.y ? "" : g.st === "pre" ? (p.j != null ? `<span class="proj">${p.j.toFixed(1)}<small>proj</small></span>` : "")
     : `<b>${(p.a || 0).toFixed(1)}</b>${p.j != null ? `<small>of ${p.j.toFixed(1)}</small>` : ""}`;
-  return `<tr class="${sv && !locked ? "sev" : ""} ${locked ? "locked" : ""}" style="--c:${COLOR[sv] || "transparent"}">
+  const state = p.y ? "" : g.st === "post" || (locked && g.st === "pre") ? "done" : g.st === "in" ? "live" : "";
+  return `<tr class="${sv && !locked ? "sev" : ""} ${state}" style="--c:${COLOR[sv] || "transparent"}">
     <td class="slot">${esc(slot)}</td>
     <td class="pl">${esc(p.n)}<small>${tag}${esc(p.p)} · ${esc(p.t || "FA")}${p.b && sv ? " · " + esc(p.b) : ""}</small></td>
     <td class="pj">${pts}</td><td class="game">${game}</td></tr>`;
