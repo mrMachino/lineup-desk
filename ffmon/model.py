@@ -14,7 +14,8 @@ shape the dashboard page renders):
             "g": "pre" | "in" | "post" (NFL game state), "gl": share of the game left (0-1),
             "gx": "Q3 4:12" / "Final"}
 
-  A league may also carry "live": {"me": {"sc": .., "pj": ..}, "opp": {...}} when the
+  A league may also carry "elim": True when the team can no longer make the playoffs
+  (see playoff_out), and "live": {"me": {"sc": .., "pj": ..}, "opp": {...}} when the
   platform reports its own team totals (Yahoo).
 """
 from __future__ import annotations
@@ -123,6 +124,37 @@ def check_league(league: dict, now_ms: float | None = None) -> list[dict]:
 def is_out(league: dict) -> bool:
     """No players at all: eliminated (knockout) or roster not set up - nothing to fix."""
     return not any(r.get("pl") for r in league.get("lu", [])) and not league.get("bn") and not league.get("ir")
+
+
+def playoff_out(me: tuple, others: list[tuple], playoff_teams, games_total,
+                div_of: dict | None = None, games_per_week: int = 1) -> bool:
+    """True only when the team mathematically can't reach the playoffs.
+
+    me / others: (wins, losses, ties, team_id). Ties count as half a win. Max wins =
+    current wins + every remaining regular-season game won. Out when even that falls
+    short of the team holding the last playoff spot today (they can only go up) and,
+    with divisions, short of my division leader too (division winners may get in).
+    A tie for the last spot is treated as still alive.
+    """
+    try:
+        n, total = int(playoff_teams or 0), int(games_total or 0) * games_per_week
+    except (TypeError, ValueError):
+        return False
+    if n <= 0 or total <= 0 or not others:
+        return False
+    w = lambda t: (t[0] or 0) + (t[2] or 0) / 2
+    played = sum(x or 0 for x in me[:3])
+    best = w(me) + max(0, total - played)
+    ranked = sorted((w(t) for t in others), reverse=True)
+    if len(ranked) < n:
+        return False
+    if best >= ranked[n - 1]:
+        return False
+    if div_of and div_of.get(me[3]) is not None:
+        rivals = [w(t) for t in others if div_of.get(t[3]) == div_of.get(me[3])]
+        if not rivals or best >= max(rivals):
+            return False
+    return True
 
 
 def lineup_from_slots(slot_counts: list[tuple[str, int]], starters: list[tuple[str, dict]]) -> list[dict]:

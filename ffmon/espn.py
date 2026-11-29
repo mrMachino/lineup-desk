@@ -8,7 +8,7 @@ import datetime as dt
 
 import requests
 
-from .model import Schedule, lineup_from_slots, norm_team
+from .model import Schedule, lineup_from_slots, norm_team, playoff_out
 
 BASE = "https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/{season}"
 SLOTS = {0: "QB", 2: "RB", 3: "W/R", 4: "WR", 5: "W/T", 6: "TE", 7: "OP", 16: "DEF", 17: "K",
@@ -191,10 +191,16 @@ def parse_league(data: dict, swid: str, pro: dict) -> dict:
                 olu, _, _ = _roster(ot, counts, sched, abbr)
                 opp = {"tm": _team_name(ot), "rec": _record(ot), "lu": olu}
             break
+    ss = data["settings"].get("scheduleSettings") or {}
+    rec = lambda t: (lambda o: (o.get("wins", 0), o.get("losses", 0), o.get("ties", 0), t["id"]))(
+        (t.get("record") or {}).get("overall") or {})
+    elim = playoff_out(rec(mine), [rec(t) for t in teams if t["id"] != mine["id"]],
+                       ss.get("playoffTeamCount"), ss.get("matchupPeriodCount"),
+                       {t["id"]: t.get("divisionId") for t in teams} if len(ss.get("divisions") or []) > 1 else None)
     url = (f"https://fantasy.espn.com/football/team?leagueId={data.get('id')}"
            f"&teamId={mine['id']}&seasonId={data.get('seasonId', season_now())}")
     return {"pf": "ESPN", "lg": name, "tm": _team_name(mine), "rec": _record(mine), "wk": week,
-            "opp": opp, "lu": lu, "bn": bn, "ir": ir, "url": url,
+            "opp": opp, "lu": lu, "bn": bn, "ir": ir, "url": url, "elim": elim,
             "src": {"type": "espn", "lid": data.get("id"), "tid": mine["id"], "season": data.get("seasonId", season_now())}}
 
 

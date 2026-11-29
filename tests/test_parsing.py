@@ -137,3 +137,19 @@ if __name__ == "__main__":
     print("All tests passed.\n")
     print(report(leagues, [], "WARNING")[0])
     print("\nsite:", out)
+
+
+def test_playoff_out():
+    from ffmon.model import playoff_out
+    others = [(9, 2, 0, i) for i in range(1, 5)] + [(5, 6, 0, 9)]
+    # 4 playoff spots, 14-game season: 3-8 can reach 6 wins at most, 4th place already has 9 -> out
+    assert playoff_out((3, 8, 0, 0), others, 4, 14)
+    # 6-5 can still reach 9 (tie for the last spot) -> alive
+    assert not playoff_out((6, 5, 0, 0), others, 4, 14)
+    # missing settings never mark a team out
+    assert not playoff_out((0, 11, 0, 0), others, None, 14)
+    # divisions: out on overall wins, but max 6 wins can still catch the 5-win division leader -> alive
+    div = {0: "A", 9: "A", 1: "B", 2: "B", 3: "B", 4: "B"}
+    assert not playoff_out((3, 8, 0, 0), others, 4, 14, div)
+    # same, but the division leader already has 7 -> out
+    assert playoff_out((3, 8, 0, 0), others[:4] + [(7, 4, 0, 9)], 4, 14, div)

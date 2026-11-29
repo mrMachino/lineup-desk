@@ -94,6 +94,8 @@ tr.done .game { color: var(--muted); }
 .pj b { display: block; font-weight: 500; }
 .pj small { display: block; color: var(--muted); font-size: 11px; }
 .game .live { color: var(--ok); }
+.divider { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+.divider::before, .divider::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .search { display: flex; gap: 8px; align-items: center; }
 .search input { flex: 1; min-width: 0; font: 15px var(--body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; }
 .search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -275,7 +277,8 @@ function render(d) {
   document.getElementById("meta").innerHTML = `<span>${d.live ? "Live as of" : "Updated"} ${ago === null ? "" : ago < 1 ? "just now" : ago + " min ago"} (${upd})</span><span>${d.leagues.length} league${d.leagues.length === 1 ? "" : "s"}</span><button type="button" id="refresh" class="refresh">Refresh</button>${errs}`;
   document.getElementById("refresh").onclick = e => liveRefresh(e.target);
   let bad = 0, warn = 0;
-  d.leagues.forEach(L => issuesFor(L).forEach(i => i.sev === "bad" ? bad++ : warn++));
+  const dead = L => L.elim || isOut(L);
+  d.leagues.filter(L => !dead(L)).forEach(L => issuesFor(L).forEach(i => i.sev === "bad" ? bad++ : warn++));
   document.getElementById("summary").innerHTML =
     (bad ? `<span class="pill bad">${bad} must fix</span>` : "") +
     (warn ? `<span class="pill warn">${warn} to watch</span>` : "") +
@@ -286,7 +289,9 @@ function render(d) {
     `<span class="pill" title="Wins and losses if every game finishes as projected">Projected ${w}–${l}${ms.length - w - l ? "–" + (ms.length - w - l) : ""}</span>`);
   const rank = L => isOut(L) ? 3 : issuesFor(L).some(i => i.sev === "bad") ? 0 : issuesFor(L).length ? 1 : 2;
   const sorted = [...d.leagues].sort((a, b) => rank(a) - rank(b));
-  document.getElementById("leagues").innerHTML = `<div style="display:grid;gap:18px">${sorted.map(card).join("")}</div>`;
+  const alive = sorted.filter(L => !dead(L)), gone = sorted.filter(dead);
+  document.getElementById("leagues").innerHTML = `<div style="display:grid;gap:18px">${alive.map(card).join("")}${gone.length
+    ? `<div class="divider"><span>No playoff chance · ${gone.length}</span></div>${gone.map(card).join("")}` : ""}</div>`;
   applySearch();
 }
 

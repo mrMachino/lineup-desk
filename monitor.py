@@ -73,6 +73,8 @@ def report(leagues: list[dict], errors: list[str], min_level: str) -> tuple[str,
     keep = {"bad"} if min_level == "CRITICAL" else {"bad", "warn"}
     lines, n_bad, n_all = [], 0, 0
     for L in leagues:
+        if L.get("elim"):   # no playoff chance: don't nag about it
+            continue
         iss = [i for i in check_league(L) if i["sev"] in keep]
         if not iss:
             continue

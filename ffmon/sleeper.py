@@ -7,6 +7,8 @@ import time
 
 import requests
 
+from .model import playoff_out
+
 API = "https://api.sleeper.app/v1"
 NON_STARTING = {"BN", "IR", "TAXI"}
 CACHE = os.environ.get("SLEEPER_CACHE", ".cache/sleeper_players.json")
@@ -120,7 +122,15 @@ def parse_league(lg, mine, rosters, users, matchups, db, sched, week, proj=None)
         if orr:
             opp = {"tm": _name(users, orr), "rec": _rec(orr), "lu": lineup(om.get("starters") or [])}
 
+    st = lg.get("settings") or {}
+    rec = lambda r: (lambda x: (x.get("wins", 0), x.get("losses", 0), x.get("ties", 0), r["roster_id"]))(r.get("settings") or {})
+    start = st.get("playoff_week_start") or 15
+    elim = playoff_out(rec(mine), [rec(r) for r in rosters if r["roster_id"] != mine["roster_id"]],
+                       st.get("playoff_teams"), start - (st.get("start_week") or 1),
+                       {r["roster_id"]: (r.get("settings") or {}).get("division") for r in rosters}
+                       if (st.get("divisions") or 0) > 1 else None,
+                       2 if st.get("league_average_match") else 1)
     return {"pf": "Sleeper", "lg": lg["name"], "tm": _name(users, mine), "rec": _rec(mine), "wk": week,
             "opp": opp, "lu": lineup(starters), "bn": bench, "ir": [mk(pid) for pid in reserve],
-            "url": f"https://sleeper.com/leagues/{lg.get('league_id')}/team",
+            "url": f"https://sleeper.com/leagues/{lg.get('league_id')}/team", "elim": elim,
             "src": {"type": "sleeper", "lid": lg.get("league_id"), "rid": mine["roster_id"]}}

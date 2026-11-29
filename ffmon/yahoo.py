@@ -5,7 +5,7 @@ import json
 import os
 import tempfile
 
-from .model import lineup_from_slots
+from .model import lineup_from_slots, playoff_out
 
 NON_STARTING = {"BN", "IR", "IR+", "NA"}
 STATUS = {"O": "Out", "D": "Doubtful", "Q": "Questionable", "IR": "IR", "IR-R": "IR", "IR-NFI": "IR",
@@ -59,7 +59,15 @@ def fetch_leagues(season: int, schedule_for_week) -> list[dict]:
         if ok:
             olu, _, _ = parse_roster(opp_roster, positions, sched, pts)
             opp = {"tm": names.get(ok, "Opponent"), "rec": _rec(standings.get(ok)), "lu": olu}
-        L = {"pf": "Yahoo", "lg": lg.settings().get("name", key), "tm": names.get(my_key, "My team"),
+        cfg = lg.settings()
+        yrec = lambda k: (lambda o: (int(o.get("wins", 0) or 0), int(o.get("losses", 0) or 0), int(o.get("ties", 0) or 0), k))(
+            (standings.get(k) or {}).get("outcome_totals") or {})
+        try:
+            elim = playoff_out(yrec(my_key), [yrec(k) for k in standings if k != my_key],
+                               cfg.get("num_playoff_teams"), int(cfg.get("playoff_start_week") or 0) - int(cfg.get("start_week") or 1))
+        except Exception:
+            elim = False
+        L = {"pf": "Yahoo", "lg": cfg.get("name", key), "elim": elim, "tm": names.get(my_key, "My team"),
              "rec": _rec(standings.get(my_key)), "wk": week, "opp": opp,
              "lu": lu, "bn": bn, "ir": ir, "url": _team_url(my_key)}
         try:   # Yahoo's own live score and projection for both teams
