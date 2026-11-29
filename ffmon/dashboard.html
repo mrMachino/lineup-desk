@@ -116,6 +116,7 @@ tr.done .slot, tr.done .pl { opacity: .72; }
 .brow .nm small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
 .chip { font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: .4px; text-transform: uppercase; padding: 0 5px; border-radius: 3px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chips .chip { white-space: normal; max-width: 100%; }
 .chip.cl { color: var(--info); border-color: color-mix(in srgb, var(--info) 50%, transparent); }
 .chip.rg { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 .chip.gone { color: var(--muted); }
@@ -535,9 +536,9 @@ function renderDraft() {
   const rows = order.map((id, i) => { const p = all.get(id), r = rangeOf(p.adp, picks);
     return `<li data-id="${esc(id)}"><div class="brow"><div class="rk">${i + 1}</div>
       <div class="nm" data-tog>${esc(p.n)}<small>${esc(p.pos)} · ${esc(p.school || "")}</small>
-        <div class="chips">${p.cr ? `<span class="chip cl">Claude #${p.cr}</span>` : `<span class="chip mine">Your add</span>`}${p.tier ? `<span class="chip">${esc(p.tier)}</span>` : ""}${r ? `<span class="chip ${r.gone ? "gone" : "rg"}">${esc(r.txt)}</span>` : ""}</div></div>
+        <div class="chips">${p.cr ? `<span class="chip cl">Claude #${p.cr}</span>` : `<span class="chip mine">Your add</span>`}${p.tier ? `<span class="chip">${esc(p.tier)}</span>` : ""}${r ? `<span class="chip ${r.gone ? "gone" : "rg"}">${esc(r.txt)}</span>` : ""}${p.src ? (v => `<span class="chip">Consensus ${p.adp} · ${v.length} source${v.length > 1 ? "s" : ""}${v.length > 1 ? ` (${Math.min(...v)}–${Math.max(...v)})` : ""}</span>`)(Object.values(p.src)) : ""}</div></div>
       <div class="ctl"><button data-mv="-1" aria-label="Move up" ${i ? "" : "disabled"}>▲</button><button data-mv="1" aria-label="Move down" ${i < order.length - 1 ? "" : "disabled"}>▼</button><button class="x" data-rm aria-label="Remove">✕</button></div></div>
-      <div class="det" hidden>${p.stats ? `<div><span class="k">2026</span>${esc(p.stats)}</div>` : ""}${p.why ? `<div><span class="k">Why</span>${esc(p.why)}</div>` : ""}${p.watch ? `<div><span class="k">Scout</span>${esc(p.watch)}</div>` : ""}${p.adp ? `<div><span class="k">Projected</span>about pick ${p.adp} of a 12-team 1QB rookie draft</div>` : ""}</div></li>`; }).join("");
+      <div class="det" hidden>${p.stats ? `<div><span class="k">2026</span>${esc(p.stats)}</div>` : ""}${p.why ? `<div><span class="k">Why</span>${esc(p.why)}</div>` : ""}${p.watch ? `<div><span class="k">Scout</span>${esc(p.watch)}</div>` : ""}${p.src ? `<div><span class="k">Ranks</span>${Object.entries(p.src).map(([k, v]) => `${esc(k)} #${v}`).join(" · ")}</div>` : ""}</div></li>`; }).join("");
   const gone = [...removed].filter(id => all.has(id)).map(id => `<button class="lnk ghost" data-restore="${esc(id)}">↺ ${esc(all.get(id).n)}</button>`).join(" ");
   const needs = D.needs.map(x => `<div><b>${esc(x.pos)}</b><span class="lv">${esc(x.level)}</span>${esc(x.why)}${L && L.byPos[x.pos] ? ` <span class="lv">(${L.byPos[x.pos].map(p => `${p.last_name}${p.age ? " " + p.age : ""}`).join(", ")})</span>` : ""}</div>`).join("");
   const wanted = new Map(D.faWatch.map(f => [L ? L.norm(f.n) : f.n, f]));
@@ -554,6 +555,7 @@ function renderDraft() {
       <div class="db-sub">Tap a name for stats and what to scout. ▲▼ moves a player; the blue tag keeps Claude's original rank. Claude's list last updated ${esc(D.updated)}.</div>
       <ol class="brd" id="brd">${rows}</ol>
       <form class="addf" id="addf"><input name="n" placeholder="Add a player" required autocomplete="off"><select name="pos"><option>RB</option><option>WR</option><option>QB</option><option>TE</option></select><input name="s" placeholder="School / team" autocomplete="off"><button>Add</button></form>
+      <div class="db-sub" style="padding-top:10px">${esc(D.note || "")} Sources: ${(D.sources || []).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener" style="color:var(--info)">${esc(x.k)}</a> = ${esc(x.n)} (${esc(x.date)})`).join("; ")}.</div>
       <div class="bar">${gone ? `Removed: ${gone}` : ""}<button class="lnk ghost" id="dbreset" style="margin-left:auto">Reset to Claude's order</button></div></section>
     <section class="card"><h2 class="db-h">Rookies on your waiver wire</h2>
       <div class="db-sub">Live: this season's rookies nobody in your league has rostered. Claude's picks first, then Sleeper's most-searched.</div>
