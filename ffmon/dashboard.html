@@ -32,6 +32,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.4; }
 main { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; display: grid; gap: 18px; }
 header { display: grid; gap: 6px; }
@@ -97,6 +98,43 @@ tr.done .slot, tr.done .pl { opacity: .72; }
 .game .live { color: var(--ok); }
 .divider { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
 .divider::before, .divider::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.tabs { display: flex; gap: 6px; margin: 2px 0 4px; }
+.tabs a { font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 5px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
+.tabs a.on { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.db-h { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .5px; text-transform: uppercase; margin: 0; padding: 12px 16px 6px; }
+.db-sub { color: var(--muted); font-size: 13px; padding: 0 16px 12px; }
+.picks { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; }
+.picks span { font-family: var(--mono); font-size: 13px; padding: 2px 8px; border: 1px solid var(--accent); color: var(--accent); border-radius: 3px; }
+.needs { display: grid; gap: 6px; padding: 0 16px 14px; font-size: 13.5px; }
+.needs b { font-family: var(--display); font-size: 15px; letter-spacing: .4px; text-transform: uppercase; margin-right: 6px; }
+.needs .lv { color: var(--muted); font-size: 12px; margin-right: 6px; }
+.brd { list-style: none; margin: 0; padding: 0; }
+.brd li { border-top: 1px solid var(--line); }
+.brow { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; align-items: center; padding: 9px 10px 9px 14px; }
+.brow .rk { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--ink); text-align: center; }
+.brow .nm { font-weight: 600; cursor: pointer; overflow: hidden; }
+.brow .nm small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.chip { font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: .4px; text-transform: uppercase; padding: 0 5px; border-radius: 3px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.cl { color: var(--info); border-color: color-mix(in srgb, var(--info) 50%, transparent); }
+.chip.rg { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.chip.gone { color: var(--muted); }
+.chip.mine { color: var(--ink); }
+.ctl { display: flex; gap: 4px; }
+.ctl button { font: 600 15px var(--body); width: 34px; height: 34px; border-radius: 4px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; padding: 0; }
+.ctl button:disabled { opacity: .3; cursor: default; }
+.ctl button.x { color: var(--bad); }
+.det { padding: 0 14px 12px 52px; font-size: 13.5px; display: grid; gap: 4px; }
+.det .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .4px; font-family: var(--display); font-weight: 600; margin-right: 4px; }
+.addf { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px; border-top: 1px solid var(--line); }
+.addf input, .addf select { font: 14px var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 7px 9px; min-width: 0; }
+.addf input[name=n] { flex: 2 1 150px; } .addf input[name=s] { flex: 1 1 100px; }
+.addf button, .lnk { font: 600 13px var(--body); color: var(--bg); background: var(--accent); border: 0; border-radius: 4px; padding: 7px 12px; cursor: pointer; }
+.lnk.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+.fa td { font-size: 13.5px; }
+.fa .why { color: var(--muted); font-size: 12.5px; white-space: normal; }
+.fa .pl { white-space: normal; }
 .search { display: flex; gap: 8px; align-items: center; }
 .search input { flex: 1; min-width: 0; font: 15px var(--body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; }
 .search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -129,13 +167,15 @@ tr.hit td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 <main id="app">
   <header>
     <h1>Lineup Desk <span id="wk"></span></h1>
+    <nav class="tabs"><a href="#" id="t-lineups" class="on">Lineups</a><a href="#draft" id="t-draft">Draft board</a></nav>
     <div class="meta" id="meta">Loading your leagues…</div>
     <div class="summary" id="summary"></div>
     <div class="search"><input id="q" type="search" placeholder="Search a player across all your teams" autocomplete="off" aria-label="Search a player"></div>
     <div id="found"></div>
   </header>
   <div id="leagues"><div class="card wait">Loading your leagues…</div></div>
-  <p class="note">Refresh pulls your ESPN and Sleeper lineups, scores and projections live; Yahoo updates with the automatic pulls. Live projection = points already scored + each player's projection for the part of his game that's left. Rosters also load on their own every morning and Sunday at 11:45 AM ET, after inactives. Projections are each site's own: ESPN uses your league's scoring; Sleeper's are standard PPR, half or non-PPR to match your league. Swap suggestions only list healthy bench players who aren't on bye and whose game hasn't started.</p>
+  <div id="draft" hidden><div class="card wait">Loading your draft board…</div></div>
+  <p class="note" id="lnote">Refresh pulls your ESPN and Sleeper lineups, scores and projections live; Yahoo updates with the automatic pulls. Live projection = points already scored + each player's projection for the part of his game that's left. Rosters also load on their own every morning and Sunday at 11:45 AM ET, after inactives. Projections are each site's own: ESPN uses your league's scoring; Sleeper's are standard PPR, half or non-PPR to match your league. Swap suggestions only list healthy bench players who aren't on bye and whose game hasn't started.</p>
 </main>
 <script>
 const SLOT = { WRRB_FLEX: "W/R", REC_FLEX: "W/T", SUPER_FLEX: "SF", FLEX: "FLEX", "W/R/T": "FLEX", "D/ST": "DEF", "Q/W/R/T": "SF", OP: "SF" };
@@ -438,6 +478,120 @@ async function load() {
     if (!current || !current.live || (d && Date.parse(d.updated) > Date.parse(current.updated))) { current = d; render(d); }
   } catch (e) { render(null); }
 }
+
+// ---------- Draft board (dynasty league): Claude's ranks + your own order, saved on this device ----------
+const DB_KEY = "lineupdesk-draftboard-v1";
+let draftData = null, draftLive = null;
+const dbState = () => { try { return JSON.parse(localStorage.getItem(DB_KEY)) || {}; } catch (e) { return {}; } };
+const dbSave = st => { try { localStorage.setItem(DB_KEY, JSON.stringify(st)); } catch (e) {} };
+const pickLbl = (rd, slot) => `${rd}.${String(slot).padStart(2, "0")}`;
+async function draftLoadLive(D) {
+  const S0 = "https://api.sleeper.app/v1";
+  const [lg, rosters] = await Promise.all([getJ(`${S0}/league/${D.league}`), getJ(`${S0}/league/${D.league}/rosters`)]);
+  let traded = []; try { traded = await getJ(`${S0}/league/${D.league}/traded_picks`); } catch (e) {}
+  sleeperDb = sleeperDb || await getJ(S0 + "/players/nfl");
+  const n = rosters.length, w = r => (r.settings?.wins || 0) + (r.settings?.ties || 0) / 2, pf = r => (r.settings?.fpts || 0) + (r.settings?.fpts_decimal || 0) / 100;
+  const order = [...rosters].sort((a, b) => w(a) - w(b) || pf(a) - pf(b));   // worst record picks first, fewer points breaks ties
+  const me = rosters.find(r => r.owner_id === D.owner);
+  const slot = order.indexOf(me) + 1, rounds = lg.settings?.draft_rounds || 5;
+  const season = String(Number(lg.season) + 1);
+  const picks = [];
+  for (let rd = 1; rd <= rounds; rd++) {
+    const gone = traded.some(t => String(t.season) === season && t.round === rd && t.roster_id === me.roster_id && t.owner_id !== me.roster_id);
+    if (!gone) picks.push({ rd, slot, ov: (rd - 1) * n + slot, lbl: pickLbl(rd, slot) });
+    traded.filter(t => String(t.season) === season && t.round === rd && t.owner_id === me.roster_id && t.roster_id !== me.roster_id).forEach(t => {
+      const s2 = order.findIndex(r => r.roster_id === t.roster_id) + 1; picks.push({ rd, slot: s2, ov: (rd - 1) * n + s2, lbl: pickLbl(rd, s2) + "*" }); });
+  }
+  picks.sort((a, b) => a.ov - b.ov);
+  const owned = new Set(rosters.flatMap(r => [...(r.players || []), ...(r.taxi || []), ...(r.reserve || [])]));
+  const mineP = (me.players || []).map(id => sleeperDb[id]).filter(Boolean);
+  const byPos = {}; mineP.forEach(p => { if (["QB", "RB", "WR", "TE"].includes(p.position)) (byPos[p.position] = byPos[p.position] || []).push(p); });
+  const norm = x => (x || "").toLowerCase().replace(/[^a-z]/g, "").replace(/(jr|sr|ii|iii|iv)$/, "");
+  const fa = Object.entries(sleeperDb).filter(([id, p]) => p.years_exp === 0 && p.active !== false && p.team && ["QB", "RB", "WR", "TE"].includes(p.position) && !owned.has(id))
+    .map(([id, p]) => ({ id, n: p.full_name || `${p.first_name} ${p.last_name}`, pos: p.position, team: p.team, rank: p.search_rank || 9e9, key: norm(p.full_name) }))
+    .sort((a, b) => a.rank - b.rank);
+  const rookieOwned = new Map(Object.entries(sleeperDb).filter(([id, p]) => p.years_exp === 0).map(([id, p]) => [norm(p.full_name), owned.has(id)]));
+  return { lg, n, slot, rounds, season, picks, byPos, fa, rookieOwned, norm, rec: `${me.settings?.wins || 0}-${me.settings?.losses || 0}` };
+}
+function rangeOf(adp, picks) {
+  if (!adp || !picks.length) return null;
+  if (adp < picks[0].ov - 1) return { gone: true, txt: `Likely gone before ${picks[0].lbl}` };
+  const p = picks.find(p => adp <= p.ov + 3) || picks[picks.length - 1];
+  return { txt: `In range at ${p.lbl}` };
+}
+function draftBoardList() {
+  const D = draftData, st = dbState(), base = D.prospects.map((p, i) => ({ ...p, cr: i + 1 }));
+  const custom = (st.custom || []).map(p => ({ ...p, cr: null, mine: true }));
+  const all = new Map([...base, ...custom].map(p => [p.id, p]));
+  const removed = new Set(st.removed || []);
+  let order = (st.order || []).filter(id => all.has(id) && !removed.has(id));
+  [...all.keys()].forEach(id => { if (!order.includes(id) && !removed.has(id)) order.push(id); });
+  return { order, all, removed, st };
+}
+function renderDraft() {
+  const el = document.getElementById("draft"), D = draftData, L = draftLive;
+  if (!D) { el.innerHTML = `<div class="card wait">Couldn't load the draft board.</div>`; return; }
+  const { order, all, removed } = draftBoardList(), picks = L ? L.picks : [];
+  const rows = order.map((id, i) => { const p = all.get(id), r = rangeOf(p.adp, picks);
+    return `<li data-id="${esc(id)}"><div class="brow"><div class="rk">${i + 1}</div>
+      <div class="nm" data-tog>${esc(p.n)}<small>${esc(p.pos)} · ${esc(p.school || "")}</small>
+        <div class="chips">${p.cr ? `<span class="chip cl">Claude #${p.cr}</span>` : `<span class="chip mine">Your add</span>`}${p.tier ? `<span class="chip">${esc(p.tier)}</span>` : ""}${r ? `<span class="chip ${r.gone ? "gone" : "rg"}">${esc(r.txt)}</span>` : ""}</div></div>
+      <div class="ctl"><button data-mv="-1" aria-label="Move up" ${i ? "" : "disabled"}>▲</button><button data-mv="1" aria-label="Move down" ${i < order.length - 1 ? "" : "disabled"}>▼</button><button class="x" data-rm aria-label="Remove">✕</button></div></div>
+      <div class="det" hidden>${p.stats ? `<div><span class="k">2026</span>${esc(p.stats)}</div>` : ""}${p.why ? `<div><span class="k">Why</span>${esc(p.why)}</div>` : ""}${p.watch ? `<div><span class="k">Scout</span>${esc(p.watch)}</div>` : ""}${p.adp ? `<div><span class="k">Projected</span>about pick ${p.adp} of a 12-team 1QB rookie draft</div>` : ""}</div></li>`; }).join("");
+  const gone = [...removed].filter(id => all.has(id)).map(id => `<button class="lnk ghost" data-restore="${esc(id)}">↺ ${esc(all.get(id).n)}</button>`).join(" ");
+  const needs = D.needs.map(x => `<div><b>${esc(x.pos)}</b><span class="lv">${esc(x.level)}</span>${esc(x.why)}${L && L.byPos[x.pos] ? ` <span class="lv">(${L.byPos[x.pos].map(p => `${p.last_name}${p.age ? " " + p.age : ""}`).join(", ")})</span>` : ""}</div>`).join("");
+  const wanted = new Map(D.faWatch.map(f => [L ? L.norm(f.n) : f.n, f]));
+  const faRows = L ? [
+    ...D.faWatch.map(f => ({ f, owned: L.rookieOwned.get(L.norm(f.n)) })).filter(x => x.owned === false)
+      .map(x => `<tr><td class="slot">${esc(x.f.pos)}</td><td class="pl">${esc(x.f.n)} <span class="chip cl">Claude's pick</span><small>${esc(x.f.team)}</small><div class="why">${esc(x.f.why)}</div></td></tr>`),
+    ...L.fa.filter(p => !wanted.has(p.key)).slice(0, 12).map(p => `<tr><td class="slot">${esc(p.pos)}</td><td class="pl">${esc(p.n)}<small>${esc(p.team)}</small></td></tr>`)].join("") : "";
+  el.innerHTML = `<div style="display:grid;gap:18px">
+    <section class="card"><h2 class="db-h">${esc(L ? L.lg.name : "Dynasty league")} · ${L ? L.season : ""} draft</h2>
+      <div class="db-sub">${L ? `You're ${L.rec}, so you'd pick <b>${pickLbl(1, L.slot)}</b> if the season ended today (reverse standings, ties go to the team with fewer points). ${L.rounds} rounds in the league settings; rookies and veteran free agents both go.` : "Loading your league…"}</div>
+      ${L ? `<div class="picks">${L.picks.map(p => `<span>${p.lbl}</span>`).join("")}</div>` : ""}
+      <h2 class="db-h" style="padding-top:2px">What your team needs</h2><div class="needs">${needs}</div></section>
+    <section class="card"><h2 class="db-h">Your board</h2>
+      <div class="db-sub">Tap a name for stats and what to scout. ▲▼ moves a player; the blue tag keeps Claude's original rank. Claude's list last updated ${esc(D.updated)}.</div>
+      <ol class="brd" id="brd">${rows}</ol>
+      <form class="addf" id="addf"><input name="n" placeholder="Add a player" required autocomplete="off"><select name="pos"><option>RB</option><option>WR</option><option>QB</option><option>TE</option></select><input name="s" placeholder="School / team" autocomplete="off"><button>Add</button></form>
+      <div class="bar">${gone ? `Removed: ${gone}` : ""}<button class="lnk ghost" id="dbreset" style="margin-left:auto">Reset to Claude's order</button></div></section>
+    <section class="card"><h2 class="db-h">Rookies on your waiver wire</h2>
+      <div class="db-sub">Live: this season's rookies nobody in your league has rostered. Claude's picks first, then Sleeper's most-searched.</div>
+      ${L ? `<table class="fa"><tbody>${faRows || `<tr><td class="pl">No unrostered rookies found.</td></tr>`}</tbody></table>` : `<div class="wait">Loading…</div>`}</section></div>`;
+}
+document.getElementById("draft").addEventListener("click", e => {
+  const li = e.target.closest("li[data-id]"), st = dbState(), { order } = draftBoardList();
+  if (e.target.closest("[data-tog]") && li) { const d = li.querySelector(".det"); d.hidden = !d.hidden; return; }
+  const mv = e.target.closest("[data-mv]");
+  if (mv && li) { const i = order.indexOf(li.dataset.id), j = i + Number(mv.dataset.mv); if (j < 0 || j >= order.length) return;
+    [order[i], order[j]] = [order[j], order[i]]; dbSave({ ...st, order }); renderDraft(); return; }
+  if (e.target.closest("[data-rm]") && li) { dbSave({ ...st, order: order.filter(x => x !== li.dataset.id), removed: [...(st.removed || []), li.dataset.id] }); renderDraft(); return; }
+  const rs = e.target.closest("[data-restore]");
+  if (rs) { dbSave({ ...st, removed: (st.removed || []).filter(x => x !== rs.dataset.restore) }); renderDraft(); return; }
+  if (e.target.id === "dbreset" && confirm("Put the board back in Claude's order? Players you added stay at the bottom.")) { dbSave({ custom: st.custom || [] }); renderDraft(); }
+});
+document.getElementById("draft").addEventListener("submit", e => {
+  e.preventDefault(); const f = e.target, st = dbState(), { order } = draftBoardList();
+  const p = { id: "u" + Date.now(), n: f.n.value.trim(), pos: f.pos.value, school: f.s.value.trim() };
+  if (!p.n) return;
+  dbSave({ ...st, custom: [...(st.custom || []), p], order: [...order, p.id] }); renderDraft();
+});
+async function showDraft() {
+  if (!draftData) { try { draftData = await getJ("draftboard.json?t=" + Date.now()); } catch (e) {} }
+  renderDraft();
+  if (draftData && !draftLive) { try { draftLive = await draftLoadLive(draftData); } catch (e) {} renderDraft(); }
+}
+function route() {
+  const d = location.hash === "#draft";
+  document.getElementById("leagues").hidden = d; document.getElementById("draft").hidden = !d;
+  ["summary", "lnote"].forEach(id => document.getElementById(id).hidden = d);
+  document.querySelector(".search").hidden = d; document.getElementById("found").hidden = d;
+  document.getElementById("t-draft").classList.toggle("on", d); document.getElementById("t-lineups").classList.toggle("on", !d);
+  if (d) showDraft();
+}
+window.addEventListener("hashchange", route);
+document.getElementById("t-lineups").addEventListener("click", e => { e.preventDefault(); history.pushState(null, "", location.pathname); route(); });
+route();
 load();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 setInterval(load, 60 * 1000);

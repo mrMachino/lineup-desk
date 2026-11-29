@@ -1,0 +1,398 @@
+{
+ "updated": "2026-11-29",
+ "league": "1313747386169827328",
+ "owner": "974901488512266240",
+ "format": "12-team 1QB full PPR dynasty. Linear rookie + free-agent draft, reverse order of standings.",
+ "needs": [
+  {
+   "pos": "RB",
+   "level": "Top need",
+   "why": "Achane is coming off a torn ACL, and Etienne and Swift are both past the age where RBs usually decline. You have no young RB you can count on for 2027-28."
+  },
+  {
+   "pos": "WR",
+   "level": "Need",
+   "why": "St. Brown and McConkey are a strong top two. After them it's Flournoy, Tucker and injured depth, so you need a third WR who can start."
+  },
+  {
+   "pos": "QB",
+   "level": "Value only",
+   "why": "In 1QB, Herbert + Love + Penix is enough. Take a QB only if a top one falls to you."
+  },
+  {
+   "pos": "TE",
+   "level": "Covered",
+   "why": "McBride, Sadiq and Washington. Take a TE only if he's clearly the best player left."
+  }
+ ],
+ "prospects": [
+  {
+   "id": "jsmith",
+   "n": "Jeremiah Smith",
+   "pos": "WR",
+   "school": "Ohio State",
+   "adp": 1,
+   "tier": "Gone early",
+   "stats": "86 rec, 1,482 yds, 17 TD (2026)",
+   "why": "The best player in the class and the 1.01 in almost every mock. He's listed so you can see where the class starts. He won't last to your pick.",
+   "watch": "Nothing to decide here. Watch him for fun."
+  },
+  {
+   "id": "baugh",
+   "n": "Jadan Baugh",
+   "pos": "RB",
+   "school": "Florida",
+   "adp": 3,
+   "tier": "1st-round target",
+   "stats": "197 car, 981 yds, 16 TD, 12 rec",
+   "why": "RB1 on most boards and the only RB with a consensus first-round NFL grade. He's a 6-1, 228 lb lead back, which is exactly what your RB room is missing. He goes 1.02-1.03 in most mocks, so you'll likely need a top-4 pick or a small trade up to get him.",
+   "watch": "His receiving work: 12 catches is low for a full-PPR RB1. Also check how he finishes after a rough four-game stretch in late October."
+  },
+  {
+   "id": "frazier",
+   "n": "Nate Frazier",
+   "pos": "RB",
+   "school": "Georgia",
+   "adp": 4,
+   "tier": "1st-round target",
+   "stats": "100 car, 570 yds, 11 TD",
+   "why": "Most 1QB rookie mocks take him at 1.02-1.03. He has 4.4 speed and is the best Georgia RB prospect in years. His NFL grades are split (some boards have him on Day 3), and that's exactly why he could slip to your pick.",
+   "watch": "How Georgia splits the carries in the SEC title game and playoff, and whether he's used on third downs."
+  },
+  {
+   "id": "becker",
+   "n": "Charlie Becker",
+   "pos": "WR",
+   "school": "Indiana",
+   "adp": 6,
+   "tier": "1st-round target",
+   "stats": "59 rec, 1,117 yds, 11 TD",
+   "why": "Kiper's WR2. A 6-4 outside receiver with a first-round NFL grade. Fantasy mocks are all over the place on him (from 1.05 to the 2nd round), so he could be the value at your pick. He'd be your WR3 right away, behind St. Brown and McConkey.",
+   "watch": "Indiana's playoff games: does he win contested catches against top-25 corners?"
+  },
+  {
+   "id": "ccoleman",
+   "n": "Cam Coleman",
+   "pos": "WR",
+   "school": "Texas",
+   "adp": 5,
+   "tier": "1st-round target",
+   "stats": "23 rec, 411 yds, 7 TD (partial)",
+   "why": "Elite size and talent and a likely first-round NFL pick, and he lands around 1.05 in 1QB mocks. His 2026 production is thin, which makes him the higher-variance WR choice here.",
+   "watch": "Target share in Texas's last games. That's the number that will move his price."
+  },
+  {
+   "id": "hardy",
+   "n": "Ahmad Hardy",
+   "pos": "RB",
+   "school": "Missouri",
+   "adp": 7,
+   "tier": "1st-round target",
+   "stats": "Back since Oct 31 after being shot in May",
+   "why": "A bell-cow back who was 2nd in the country in rushing yards in 2025. Mocks take him around 1.06, right in your range. The big question is health and whether he goes back to school after a half season.",
+   "watch": "Whether he declares, and how his burst looks in the last games."
+  },
+  {
+   "id": "marsh",
+   "n": "Nick Marsh",
+   "pos": "WR",
+   "school": "Indiana",
+   "adp": 8,
+   "tier": "1st-round target",
+   "stats": "44 rec, 791 yds, 9 TD",
+   "why": "A solid first-round WR prospect (Becker's teammate). He's a good fallback at the back of round 1 if the RBs are gone.",
+   "watch": "Red-zone usage next to Becker."
+  },
+  {
+   "id": "jharris",
+   "n": "Jackson Harris",
+   "pos": "WR",
+   "school": "LSU",
+   "adp": 10,
+   "tier": "1st-round target",
+   "stats": "57 rec, 871 yds, 9 TD",
+   "why": "Kiper's WR3 and rising. He's still cheap in fantasy rankings, so he could be a 1.08-2.01 bargain.",
+   "watch": "LSU's bowl game. He's their top target."
+  },
+  {
+   "id": "riley",
+   "n": "Dylan Riley",
+   "pos": "RB",
+   "school": "Boise State",
+   "adp": 10,
+   "tier": "2nd-round target",
+   "stats": "213 car, 1,360 yds, 11 TD, 25 rec",
+   "why": "A Boise State workhorse (the Jeanty pipeline) with real receiving work. He's been climbing boards all fall.",
+   "watch": "Mountain West title game volume."
+  },
+  {
+   "id": "jkoby",
+   "n": "J'Koby Williams",
+   "pos": "RB",
+   "school": "Texas Tech",
+   "adp": 10,
+   "tier": "2nd-round target",
+   "stats": "159 car, 1,195 yds, 9 TD, 30 rec",
+   "why": "One of the best pass-catching backs in the class (30 catches), which matters in full PPR. A Round 3 NFL grade keeps his price in your 2nd-round range.",
+   "watch": "Does he keep catching passes in the Big 12 title game and bowl?"
+  },
+  {
+   "id": "ibrown",
+   "n": "Isaac Brown",
+   "pos": "RB",
+   "school": "Louisville",
+   "adp": 11,
+   "tier": "2nd-round target",
+   "stats": "120 car, 834 yds, 8 TD, 19 rec",
+   "why": "He averaged 7-9 yards a carry before this year. Not a full-time back yet, but very explosive. He's a strong 2.05 if he's there.",
+   "watch": "Whether Louisville finally gives him 20 touches a game."
+  },
+  {
+   "id": "rcw",
+   "n": "Ryan Coleman-Williams",
+   "pos": "WR",
+   "school": "Alabama",
+   "adp": 9,
+   "tier": "2nd-round target",
+   "stats": "Drops and a knee surgery in 2026",
+   "why": "His freshman tape was elite, but his last two years haven't been (16.9% drop rate in 2025). Mocks range from 1.04 to the 2nd round. Only take him if he's there at 2.05.",
+   "watch": "Drops. If he finishes clean, his price goes back up."
+  },
+  {
+   "id": "lacy",
+   "n": "Kewan Lacy",
+   "pos": "RB",
+   "school": "Ole Miss",
+   "adp": 12,
+   "tier": "2nd-round target",
+   "stats": "Out for the season (2nd shoulder injury)",
+   "why": "Before the injuries he was the class RB1 for some scouts: a complete back who is good in pass protection. The injury could drop him into your 2nd round, which would make him a buy-low.",
+   "watch": "Medical news and whether he declares or returns to school."
+  },
+  {
+   "id": "jwhite",
+   "n": "Jahiem White",
+   "pos": "RB",
+   "school": "North Texas",
+   "adp": 14,
+   "tier": "2nd-round target",
+   "stats": "205 car, 1,362 yds, 16 TD, 38 rec",
+   "why": "Huge production and 38 catches. Mostly an NFL Day 3 back, but in fantasy his receiving work gives him a high floor.",
+   "watch": "Bowl game and the Senior Bowl, if he's invited."
+  },
+  {
+   "id": "reedharris",
+   "n": "Reed Harris",
+   "pos": "WR",
+   "school": "Arizona State",
+   "adp": 20,
+   "tier": "2nd-round target",
+   "stats": "70 rec, 1,159 yds, 11 TD",
+   "why": "A productive senior WR with a Round 2 grade. He'd likely be ready to play in year one.",
+   "watch": "Senior Bowl week."
+  },
+  {
+   "id": "duff",
+   "n": "KJ Duff",
+   "pos": "WR",
+   "school": "Rutgers",
+   "adp": 20,
+   "tier": "2nd-round target",
+   "stats": "45 rec, 774 yds, 9 TD; out for the season (ankle)",
+   "why": "6-6 with downfield speed. The ankle injury could make him cheaper.",
+   "watch": "Ankle recovery and his combine 40 time."
+  },
+  {
+   "id": "fletcher",
+   "n": "Mark Fletcher Jr.",
+   "pos": "RB",
+   "school": "Miami",
+   "adp": 15,
+   "tier": "2nd-round target",
+   "stats": "131 car, 600 yds, 13 TD",
+   "why": "A big (6-2, 225) goal-line back. Mostly a TD-dependent profile.",
+   "watch": "Playoff snap share."
+  },
+  {
+   "id": "haynes",
+   "n": "Justice Haynes",
+   "pos": "RB",
+   "school": "Georgia Tech",
+   "adp": 19,
+   "tier": "2nd-round target",
+   "stats": "148 car, 806 yds, 6 TD, 15 rec",
+   "why": "A well-rounded back and a good value in round 2.",
+   "watch": "Bowl game workload."
+  },
+  {
+   "id": "mestemaker",
+   "n": "Drew Mestemaker",
+   "pos": "QB",
+   "school": "Oklahoma State",
+   "adp": 18,
+   "tier": "Value only",
+   "stats": "3,533 yds, 30 TD, 11 INT",
+   "why": "The QB1 of the class and a top-10 NFL pick in many mocks. In your 1QB league he only makes sense in round 2 as an eventual replacement for Herbert.",
+   "watch": "Whether he declares (he's a redshirt sophomore)."
+  },
+  {
+   "id": "tdgreen",
+   "n": "Trey'Dez Green",
+   "pos": "TE",
+   "school": "LSU",
+   "adp": 14,
+   "tier": "Value only",
+   "stats": "41 rec, 478 yds, 3 TD; missed 4 games (knee)",
+   "why": "A 6-7 mismatch with a first-round grade. Your TE room is full, so take him only as the best player available, or as trade bait.",
+   "watch": "Knee health in the bowl game."
+  },
+  {
+   "id": "jamarij",
+   "n": "Jamari Johnson",
+   "pos": "TE",
+   "school": "Oregon",
+   "adp": 16,
+   "tier": "Value only",
+   "stats": "37 rec, 444 yds, 3 TD",
+   "why": "The most NFL-ready TE in the class. Same story as Green: take him as the best available, not for need.",
+   "watch": "Oregon's playoff run."
+  },
+  {
+   "id": "ljmartin",
+   "n": "LJ Martin",
+   "pos": "RB",
+   "school": "BYU",
+   "adp": 22,
+   "tier": "3rd-round target",
+   "stats": "82 car, 539 yds, 5 TD",
+   "why": "A big, sleeper-type back from outside the SEC.",
+   "watch": "Senior Bowl."
+  },
+  {
+   "id": "tabb",
+   "n": "Cole Tabb",
+   "pos": "RB",
+   "school": "Cincinnati",
+   "adp": 26,
+   "tier": "3rd-round target",
+   "stats": "130 car, 1,097 yds, 12 TD, 35 rec",
+   "why": "An efficient runner who catches passes (35 catches). A full-PPR sleeper.",
+   "watch": "Whether he declares."
+  },
+  {
+   "id": "raleek",
+   "n": "Raleek Brown",
+   "pos": "RB",
+   "school": "Texas",
+   "adp": 27,
+   "tier": "3rd-round target",
+   "stats": "129 car, 585 yds, 6 TD, 25 rec",
+   "why": "A fifth-year back, so he's definitely in this class. He ran for 1,141 yards at Arizona State in 2025.",
+   "watch": "Third-down role."
+  },
+  {
+   "id": "mensah",
+   "n": "Darian Mensah",
+   "pos": "QB",
+   "school": "Miami",
+   "adp": 28,
+   "tier": "Value only",
+   "stats": "3,324 yds, 29 TD, 4 INT",
+   "why": "A first-round NFL QB who goes late in 1QB drafts. A cheap long-term QB if he's there in round 3.",
+   "watch": "ACC title game and playoff."
+  },
+  {
+   "id": "craver",
+   "n": "Mario Craver",
+   "pos": "WR",
+   "school": "Texas A&M",
+   "adp": 30,
+   "tier": "3rd-round target",
+   "stats": "43 rec, 438 yds, 3 TD",
+   "why": "An explosive slot WR. Mocks take him anywhere from 2.03 to the 4th round.",
+   "watch": "Playoff usage."
+  },
+  {
+   "id": "wingo",
+   "n": "Ryan Wingo",
+   "pos": "WR",
+   "school": "Texas",
+   "adp": 37,
+   "tier": "3rd-round target",
+   "stats": "54 rec, 659 yds, 4 TD",
+   "why": "A big-play receiver who's being overlooked behind Cam Coleman. A good dart throw at 3.05-4.05.",
+   "watch": "Bowl game."
+  },
+  {
+   "id": "wesco",
+   "n": "Bryant Wesco Jr.",
+   "pos": "WR",
+   "school": "Clemson",
+   "adp": 40,
+   "tier": "Late dart",
+   "stats": "49 rec, 548 yds, 0 TD",
+   "why": "He has the talent, but zero TDs. A 4th-round dart.",
+   "watch": "Whether he declares."
+  },
+  {
+   "id": "camcook",
+   "n": "Cam Cook",
+   "pos": "RB",
+   "school": "West Virginia",
+   "adp": 40,
+   "tier": "Late dart",
+   "stats": "243 car, 1,215 yds, 9 TD",
+   "why": "A volume back. A Day 3 NFL pick who could land in a good spot.",
+   "watch": "Where he lands in April."
+  },
+  {
+   "id": "smothers",
+   "n": "Hollywood Smothers",
+   "pos": "RB",
+   "school": "Texas",
+   "adp": 24,
+   "tier": "3rd-round target",
+   "stats": "Shares carries with Raleek Brown",
+   "why": "Fast and a capable receiver. He goes around the 2nd/3rd turn in 1QB mocks.",
+   "watch": "Who wins the Texas backfield down the stretch."
+  }
+ ],
+ "faWatch": [
+  {
+   "n": "Robert Henry Jr.",
+   "pos": "RB",
+   "team": "WAS",
+   "why": "Undrafted, cut once and then re-signed by Washington. Their backfield is unsettled, so he's a free stash with a path to touches."
+  },
+  {
+   "n": "Nicholas Singleton",
+   "pos": "RB",
+   "team": "TEN",
+   "why": "A 5th-round pick. Pollard and Spears are both free agents after this season, so the 2027 job could open up."
+  },
+  {
+   "n": "J'Mari Taylor",
+   "pos": "RB",
+   "team": "JAX",
+   "why": "An undrafted back who ran for 1,000+ yards and 14 TD at Virginia. A cheap bench stash."
+  },
+  {
+   "n": "Terrion Stewart",
+   "pos": "RB",
+   "team": "KC",
+   "why": "An undrafted back with good tackle-breaking numbers, in an offense where RB roles change every year."
+  },
+  {
+   "n": "Michael Trigg",
+   "pos": "TE",
+   "team": "DAL",
+   "why": "Was a top-100 prospect who went undrafted. A talent stash, but TE isn't a need for you."
+  },
+  {
+   "n": "Roman Hemby",
+   "pos": "RB",
+   "team": "LV",
+   "why": "An undrafted back whose college teammate went on Day 2. Good receiving profile for full PPR."
+  }
+ ]
+}
